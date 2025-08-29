@@ -1,29 +1,43 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
-import { useFonts } from 'expo-font';
+import { AuthProvider } from '@/contexts/AuthContext';
 import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
+import React from 'react';
+import { StyleSheet } from 'react-native';
 
-import { useColorScheme } from '@/hooks/useColorScheme';
+const StackLayout = () => {
+  return <Stack screenOptions={{ headerShown: false }}>
+    <Stack.Screen
+    name="(modals)/profileModal"
+    options={{
+      presentation:'modal'
+    }}
+    />
+    <Stack.Screen
+    name="(modals)/walletModal"
+    options={{
+      presentation:'modal'
+    }}
+    />
+    <Stack.Screen
+        name="(modals)/transactionModal"
+        options={{
+          presentation: "modal",
+        }}
+      />
+       <Stack.Screen
+        name="(modals)/searchModal"
+        options={{
+          presentation: "modal",
+        }}
+      />
+  </Stack>
+};
 
-export default function RootLayout() {
-  const colorScheme = useColorScheme();
-  const [loaded] = useFonts({
-    SpaceMono: require('../assets/fonts/SpaceMono-Regular.ttf'),
-  });
-
-  if (!loaded) {
-    // Async font loading only occurs in development.
-    return null;
-  }
-
-  return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="+not-found" />
-      </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
-  );
+export default function RootLayout(){
+  return(
+    <AuthProvider>
+      <StackLayout/>
+    </AuthProvider>
+  )
 }
+
+const styles = StyleSheet.create({})
