@@ -12,7 +12,7 @@ export const commonStyles = StyleSheet.create({
     backgroundColor: colors.neutral300,
     height: verticalScale(135),
     width: scale(135),
-    borderRadius: 201,
+    borderRadius: 200,
   },
   flexBetween: {
     flexDirection: "row",
